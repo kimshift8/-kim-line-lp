@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>自己肯定感ワークシート</title>
+<meta name="description" content="自分にやさしい目を向けるための4つのワーク。1日1ページ、小さな一歩から始めよう。">
+<meta property="og:title" content="自己肯定感ワークシート">
+<meta property="og:description" content="やさしい対話の4ステップ — 自分の価値に気づくワーク">
+<meta property="og:type" content="website">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Helvetica Neue',Arial,'Hiragino Kaku Gothic ProN','Hiragino Sans',Meiryo,sans-serif;-webkit-text-size-adjust:100%}
+input,textarea,button{font-family:inherit}
+#root{min-height:100vh}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const{useState}=React;
+
+const STEPS=[
+  {id:0,label:"はじめに",icon:"✦",color:"#B28032",bgGrad:"linear-gradient(160deg,#FFF8EE,#FFF0DB 50%,#FFF8EE)"},
+  {id:1,label:"価値を見つける",icon:"☀",color:"#C2785C",bgGrad:"linear-gradient(160deg,#FFF6F1,#FFE8DD 50%,#FFF5F0)"},
+  {id:2,label:"言葉を書き換える",icon:"♡",color:"#A3677E",bgGrad:"linear-gradient(160deg,#FFF1F6,#F8E0EB 50%,#FFF0F5)"},
+  {id:3,label:"できたことを見る",icon:"✿",color:"#5E8B6A",bgGrad:"linear-gradient(160deg,#F2FFF5,#DCEEE2 50%,#F0FFF4)"},
+  {id:4,label:"過去の自分への手紙",icon:"✉",color:"#6878A0",bgGrad:"linear-gradient(160deg,#F1F5FF,#E0E8F5 50%,#F0F4FF)"},
+  {id:5,label:"おわりに",icon:"❀",color:"#B28032",bgGrad:"linear-gradient(160deg,#FFF8EE,#FFF0DB 50%,#FFF8EE)"},
+];
+
+const Card=({children,accent,style})=>(
+  <div style={{background:"rgba(255,255,255,0.75)",backdropFilter:"blur(8px)",borderRadius:18,padding:"18px 20px",border:`1px solid ${accent}18`,boxShadow:`0 2px 12px ${accent}0a`,...style}}>{children}</div>
+);
+const Badge=({text,color})=>(
+  <span style={{display:"inline-block",background:color,color:"#fff",fontSize:13,fontWeight:700,padding:"5px 18px",borderRadius:20,letterSpacing:"0.06em"}}>{text}</span>
+);
+const Title=({children})=>(
+  <h2 style={{fontSize:26,fontWeight:800,color:"#3D2E1F",margin:"14px 0 20px",lineHeight:1.4,letterSpacing:"0.02em"}}>{children}</h2>
+);
+const HintBox=({accent,children})=>(
+  <div style={{background:`${accent}0d`,borderRadius:14,padding:"14px 18px",marginBottom:18,lineHeight:1.85,fontSize:14,color:"#6B5744"}}>{children}</div>
+);
+const Hl=({color,children})=><span style={{color,fontWeight:700}}>{children}</span>;
+
+function IntroPage(){
+  return(
+    <div style={{textAlign:"center"}}>
+      <div style={{fontSize:42,marginBottom:4,opacity:0.85}}>✦</div>
+      <h1 style={{fontSize:30,fontWeight:800,color:"#3D2E1F",margin:"0 0 4px",letterSpacing:"0.04em"}}>自己肯定感</h1>
+      <h2 style={{fontSize:22,fontWeight:400,color:"#8B7355",margin:"0 0 28px",letterSpacing:"0.08em"}}>ワークシート</h2>
+      <Card accent="#B28032" style={{textAlign:"left",marginBottom:22}}>
+        <p style={{fontSize:15,color:"#5C4A38",lineHeight:1.85}}>このワークシートは、自分にやさしい目を向けるための<strong>4つのステップ</strong>で構成されています。順番に進めても、気になるワークだけ選んでもOKです。</p>
+      </Card>
+      <div style={{display:"flex",flexDirection:"column",gap:10,marginBottom:22}}>
+        {STEPS.slice(1,5).map((s,i)=>(
+          <div key={s.id} style={{display:"flex",alignItems:"center",gap:14,background:"rgba(255,255,255,0.65)",backdropFilter:"blur(6px)",borderRadius:14,padding:"14px 16px",borderLeft:`5px solid ${s.color}`}}>
+            <div style={{width:34,height:34,borderRadius:"50%",background:s.color,color:"#fff",display:"flex",alignItems:"center",justifyContent:"center",fontSize:15,fontWeight:800,flexShrink:0}}>{i+1}</div>
+            <span style={{fontSize:15.5,fontWeight:600,color:"#3D2E1F"}}>{s.label}</span>
+          </div>
+        ))}
+      </div>
+      <div style={{background:"rgba(255,255,255,0.5)",borderRadius:14,padding:"16px 18px",textAlign:"left"}}>
+        <p style={{fontSize:13.5,color:"#9B8B7A",lineHeight:1.9}}>☁ 1日1ページでOK<br/>☁ 小さな一歩を大切に<br/>☁ できた自分をほめてあげよう</p>
+      </div>
+    </div>
+  );
+}
+
+function Work1({data,set}){
+  const items=data.w1||["","","","",""];
+  const checks=data.w1c||Array(5).fill(false);
+  const upd=(i,v)=>{const n=[...items];n[i]=v;set({...data,w1:n})};
+  const tog=(i)=>{const n=[...checks];n[i]=!n[i];set({...data,w1c:n})};
+  const add=()=>set({...data,w1:[...items,""],w1c:[...checks,false]});
+  const filled=items.filter(v=>v.trim()).length;
+  return(
+    <div>
+      <Badge text="ワーク 1" color="#C2785C"/>
+      <Title>私には価値がある<br/>理由を見つけてみよう</Title>
+      <HintBox accent="#C2785C"><Hl color="#C2785C">質問：</Hl>あなたに価値がある理由を書いてみよう</HintBox>
+      <HintBox accent="#C2785C"><Hl color="#C2785C">ヒント：</Hl>どんな小さなことでもOK ／ まずは3つから<br/><Hl color="#C2785C">例：</Hl><span style={{color:"#A08570"}}>人の気持ちを考えられる ／ 今日もちゃんと起きた ／ ここまで生きてきた</span></HintBox>
+      {filled>0&&<div style={{textAlign:"right",marginBottom:8}}><span style={{fontSize:13,color:"#C2785C",fontWeight:600}}>{filled}個 見つけた ✨</span></div>}
+      <Card accent="#C2785C">
+        {items.map((v,i)=>(
+          <div key={i} style={{display:"flex",alignItems:"center",gap:12,padding:"10px 0",borderBottom:i<items.length-1?"1px dashed #C2785C22":"none"}}>
+            <button onClick={()=>tog(i)} style={{width:28,height:28,borderRadius:7,flexShrink:0,cursor:"pointer",border:`2px solid ${checks[i]?"#C2785C":"#C2785C44"}`,background:checks[i]?"#C2785C":"transparent",display:"flex",alignItems:"center",justifyContent:"center",transition:"all 0.2s"}}>{checks[i]&&<span style={{color:"#fff",fontSize:15}}>✓</span>}</button>
+            <span style={{fontSize:14,color:"#C2785C",fontWeight:700,width:22,flexShrink:0}}>{i+1}.</span>
+            <input value={v} onChange={e=>upd(i,e.target.value)} placeholder="タップして入力" style={{flex:1,border:"none",borderBottom:"1px dashed #C2785C30",background:"transparent",fontSize:15.5,color:"#3D2E1F",padding:"4px 0",outline:"none"}}/>
+          </div>
+        ))}
+        <button onClick={add} style={{marginTop:14,width:"100%",padding:12,borderRadius:12,border:"2px dashed #C2785C30",background:"transparent",fontSize:13.5,color:"#C2785C",cursor:"pointer"}}>＋ もっと書きたい場合はここをタップ</button>
+      </Card>
+    </div>
+  );
+}
+
+function Work2({data,set}){
+  const pairs=data.w2||[{b:"",a:""},{b:"",a:""},{b:"",a:""}];
+  const upd=(i,k,v)=>{const n=[...pairs];n[i]={...n[i],[k]:v};set({...data,w2:n})};
+  return(
+    <div>
+      <Badge text="ワーク 2" color="#A3677E"/>
+      <Title>自分への言葉を<br/>やさしく書き換える</Title>
+      <HintBox accent="#A3677E"><Hl color="#A3677E">質問：</Hl>もし大切な人に声をかけるなら、どう言い換える？</HintBox>
+      <HintBox accent="#A3677E"><Hl color="#A3677E">手順：</Hl>厳しい言葉を書く（Before）→ 親友にかける言葉に書き直す（After）<br/><Hl color="#A3677E">例：</Hl><span style={{color:"#A08570"}}>Before「私はダメだ」→ </span><span style={{color:"#5E8B6A"}}>After「今つらいだけ。整えていこう」</span></HintBox>
+      <div style={{display:"flex",flexDirection:"column",gap:16}}>
+        {pairs.map((p,i)=>(
+          <Card key={i} accent="#A3677E">
+            <div style={{marginBottom:10}}>
+              <div style={{fontSize:12,fontWeight:700,color:"#A3677E",marginBottom:6,letterSpacing:"0.04em"}}>Before</div>
+              <input value={p.b} onChange={e=>upd(i,"b",e.target.value)} placeholder="厳しい言葉を書く…" style={{width:"100%",border:"none",borderBottom:"1px dashed #A3677E40",background:"#A3677E08",borderRadius:10,fontSize:15.5,color:"#3D2E1F",padding:"11px 14px",outline:"none",boxSizing:"border-box"}}/>
+            </div>
+            <div style={{textAlign:"center",fontSize:18,color:"#A3677E",margin:"2px 0"}}>↓</div>
+            <div>
+              <div style={{fontSize:12,fontWeight:700,color:"#5E8B6A",marginBottom:6,letterSpacing:"0.04em"}}>After</div>
+              <input value={p.a} onChange={e=>upd(i,"a",e.target.value)} placeholder="やさしい言葉に書き換える…" style={{width:"100%",border:"none",borderBottom:"1px dashed #5E8B6A40",background:"#5E8B6A08",borderRadius:10,fontSize:15.5,color:"#3D2E1F",padding:"11px 14px",outline:"none",boxSizing:"border-box"}}/>
+            </div>
+          </Card>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Work3({data,set}){
+  const items=data.w3||["","","","",""];
+  const checks=data.w3c||Array(5).fill(false);
+  const upd=(i,v)=>{const n=[...items];n[i]=v;set({...data,w3:n})};
+  const tog=(i)=>{const n=[...checks];n[i]=!n[i];set({...data,w3c:n})};
+  const filled=items.filter(v=>v.trim()).length;
+  return(
+    <div>
+      <Badge text="ワーク 3" color="#5E8B6A"/>
+      <Title>「できたこと」に<br/>目を向けてみよう</Title>
+      <HintBox accent="#5E8B6A"><Hl color="#5E8B6A">質問：</Hl>今日、ちゃんとできていたことは何ですか？</HintBox>
+      <HintBox accent="#5E8B6A"><Hl color="#5E8B6A">ヒント：</Hl>当たり前に見えることほどOK ／ 小さいことほど大歓迎<br/><Hl color="#5E8B6A">例：</Hl><span style={{color:"#A08570"}}>洗濯した ／ 返信した ／ 深呼吸できた ／ ごはんを食べた</span></HintBox>
+      {filled>0&&<div style={{textAlign:"right",marginBottom:8}}><span style={{fontSize:13,color:"#5E8B6A",fontWeight:600}}>{filled}個できてた 🌱</span></div>}
+      <Card accent="#5E8B6A">
+        {items.map((v,i)=>(
+          <div key={i} style={{display:"flex",alignItems:"center",gap:12,padding:"10px 0",borderBottom:i<items.length-1?"1px dashed #5E8B6A22":"none"}}>
+            <button onClick={()=>tog(i)} style={{width:28,height:28,borderRadius:7,flexShrink:0,cursor:"pointer",border:`2px solid ${checks[i]?"#5E8B6A":"#5E8B6A44"}`,background:checks[i]?"#5E8B6A":"transparent",display:"flex",alignItems:"center",justifyContent:"center",transition:"all 0.2s"}}>{checks[i]&&<span style={{color:"#fff",fontSize:15}}>✓</span>}</button>
+            <span style={{fontSize:14,color:"#5E8B6A",fontWeight:700,width:22,flexShrink:0}}>{i+1}.</span>
+            <input value={v} onChange={e=>upd(i,e.target.value)} placeholder="タップして入力" style={{flex:1,border:"none",borderBottom:"1px dashed #5E8B6A30",background:"transparent",fontSize:15.5,color:"#3D2E1F",padding:"4px 0",outline:"none"}}/>
+          </div>
+        ))}
+      </Card>
+      {filled>0&&<p style={{fontSize:13.5,color:"#5E8B6A",textAlign:"center",marginTop:16}}>✿ 1つでも書けたら、それだけで十分すごい</p>}
+    </div>
+  );
+}
+
+function Work4({data,set}){
+  return(
+    <div>
+      <Badge text="ワーク 4" color="#6878A0"/>
+      <Title>過去の自分を<br/>抱きしめる手紙</Title>
+      <HintBox accent="#6878A0"><Hl color="#6878A0">質問：</Hl>あの頃の自分に、今なら何を伝えたい？</HintBox>
+      <HintBox accent="#6878A0"><Hl color="#6878A0">例：</Hl><span style={{color:"#A08570"}}>「あの時の私へ。よく一人で頑張っていたね。あなたは何も間違っていなかったよ。」</span></HintBox>
+      <Card accent="#6878A0">
+        <p style={{fontSize:15,color:"#6878A0",fontWeight:700,margin:"0 0 10px"}}>✉ あの時の私へ</p>
+        <div style={{height:2,background:"#6878A0",borderRadius:1,marginBottom:14,opacity:0.3}}/>
+        <textarea value={data.w4||""} onChange={e=>set({...data,w4:e.target.value})} placeholder={"ここに気持ちを自由に書いてみよう…\n正解はありません。思うままに。"} rows={10} style={{width:"100%",border:"none",background:"#6878A006",borderRadius:14,fontSize:15.5,color:"#3D2E1F",padding:16,outline:"none",resize:"vertical",lineHeight:2,boxSizing:"border-box",backgroundImage:"repeating-linear-gradient(transparent,transparent 31px,#6878A012 31px,#6878A012 32px)",backgroundSize:"100% 32px",backgroundPositionY:16}}/>
+      </Card>
+    </div>
+  );
+}
+
+function ClosingPage({data}){
+  const f1=(data.w1||[]).filter(v=>v.trim()).length>0;
+  const f2=(data.w2||[]).some(p=>p.b?.trim()||p.a?.trim());
+  const f3=(data.w3||[]).filter(v=>v.trim()).length>0;
+  const f4=(data.w4||"").trim().length>0;
+  const total=[f1,f2,f3,f4].filter(Boolean).length;
+  const msgs=[
+    {n:"1",t:"自分の価値に気づき続ける",d:"気づくたびに、自己肯定感は少しずつ育っていきます。",c:"#C2785C"},
+    {n:"2",t:"どれか1つだけでもOK",d:"ワーク1〜4のどれか、今の自分に合うものを選んでください。",c:"#A3677E"},
+    {n:"3",t:"深呼吸してから",d:"いちばんやさしい選択を、自分にしてあげてください。",c:"#5E8B6A"},
+  ];
+  return(
+    <div style={{textAlign:"center"}}>
+      <div style={{fontSize:38,marginBottom:6}}>❀</div>
+      <h2 style={{fontSize:26,fontWeight:800,color:"#3D2E1F",margin:"0 0 22px"}}>おつかれさまでした</h2>
+      {total>0&&<Card accent="#B28032" style={{marginBottom:22}}><p style={{fontSize:38,color:"#B28032",margin:"0 0 2px",fontWeight:800}}>{total}<span style={{fontSize:20}}> / 4</span></p><p style={{fontSize:13,color:"#9B8B7A",margin:0}}>ワーク達成 🎉</p></Card>}
+      <div style={{display:"flex",flexDirection:"column",gap:12,marginBottom:24,textAlign:"left"}}>
+        {msgs.map(m=>(
+          <div key={m.n} style={{background:"rgba(255,255,255,0.7)",backdropFilter:"blur(6px)",borderRadius:16,padding:"16px 18px",display:"flex",gap:14,alignItems:"flex-start",border:`1.5px solid ${m.c}30`}}>
+            <div style={{width:32,height:32,borderRadius:"50%",background:m.c,color:"#fff",display:"flex",alignItems:"center",justifyContent:"center",fontSize:14,fontWeight:800,flexShrink:0}}>{m.n}</div>
+            <div>
+              <div style={{fontSize:15.5,fontWeight:700,color:"#3D2E1F",marginBottom:4}}>{m.t}</div>
+              <div style={{fontSize:13.5,color:"#9B8B7A",lineHeight:1.6}}>{m.d}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div style={{background:"linear-gradient(135deg,#C2785C,#A3677E)",borderRadius:16,padding:"22px 24px",color:"#fff",textAlign:"left"}}>
+        <p style={{fontSize:12,letterSpacing:"0.12em",margin:"0 0 8px",opacity:0.75}}>アクション</p>
+        <p style={{fontSize:17,fontWeight:700,margin:0,lineHeight:1.6}}>今日のワークで気づいたことを<br/>信頼できる人にひとつ伝えてみよう</p>
+      </div>
+      <p style={{fontSize:12,color:"#C4B49E",marginTop:28}}>— 自己肯定感ワークシート —</p>
+    </div>
+  );
+}
+
+function App(){
+  const[page,setPage]=useState(0);
+  const[data,setData]=useState({});
+  const[anim,setAnim]=useState(false);
+  const step=STEPS[page];
+
+  const go=(p)=>{setAnim(true);setTimeout(()=>{setPage(p);setAnim(false);window.scrollTo({top:0,behavior:"instant"})},200)};
+
+  const pages=[
+    <IntroPage key={0}/>,
+    <Work1 key={1} data={data} set={setData}/>,
+    <Work2 key={2} data={data} set={setData}/>,
+    <Work3 key={3} data={data} set={setData}/>,
+    <Work4 key={4} data={data} set={setData}/>,
+    <ClosingPage key={5} data={data}/>,
+  ];
+
+  return(
+    <div style={{minHeight:"100vh",background:step.bgGrad,transition:"background 0.6s ease"}}>
+      <div style={{position:"fixed",top:-60,right:-60,width:220,height:220,borderRadius:"50%",background:`${step.color}10`,transition:"background 0.6s",pointerEvents:"none",zIndex:0}}/>
+      <div style={{position:"fixed",top:40,right:-20,width:120,height:120,borderRadius:"50%",background:`${step.color}08`,transition:"background 0.6s",pointerEvents:"none",zIndex:0}}/>
+
+      <div style={{position:"sticky",top:0,zIndex:20,background:"rgba(255,255,255,0.82)",backdropFilter:"blur(14px)",WebkitBackdropFilter:"blur(14px)",padding:"14px 20px 12px",borderBottom:"1px solid rgba(200,180,150,0.12)"}}>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:8}}>
+          <span style={{fontSize:13,color:step.color,fontWeight:700}}>{step.icon} {step.label}</span>
+          <span style={{fontSize:12,color:"#9B8B7A"}}>{page+1} / {STEPS.length}</span>
+        </div>
+        <div style={{display:"flex",gap:4}}>
+          {STEPS.map((s,i)=>(
+            <div key={i} style={{flex:1,height:4,borderRadius:2,background:i<=page?step.color:"rgba(200,180,150,0.2)",transition:"background 0.4s"}}/>
+          ))}
+        </div>
+      </div>
+
+      <div style={{position:"relative",zIndex:1,maxWidth:500,margin:"0 auto",padding:"22px 20px 110px",opacity:anim?0:1,transform:anim?"translateY(12px)":"none",transition:"opacity 0.2s,transform 0.2s"}}>
+        {pages[page]}
+      </div>
+
+      <div style={{position:"fixed",bottom:0,left:0,right:0,zIndex:20,background:"rgba(255,255,255,0.88)",backdropFilter:"blur(14px)",WebkitBackdropFilter:"blur(14px)",padding:"12px 20px max(12px,env(safe-area-inset-bottom))",borderTop:"1px solid rgba(200,180,150,0.1)",display:"flex",gap:12,justifyContent:"center"}}>
+        <button onClick={()=>page>0&&go(page-1)} disabled={page===0} style={{flex:1,maxWidth:200,padding:"14px 0",borderRadius:14,border:`2px solid ${page===0?"rgba(200,180,150,0.2)":step.color}`,background:"transparent",fontSize:15,fontWeight:700,color:page===0?"rgba(200,180,150,0.35)":step.color,cursor:page===0?"default":"pointer",transition:"all 0.25s"}}>← もどる</button>
+        <button onClick={()=>page<STEPS.length-1&&go(page+1)} disabled={page===STEPS.length-1} style={{flex:1,maxWidth:200,padding:"14px 0",borderRadius:14,border:"none",background:page===STEPS.length-1?"rgba(200,180,150,0.3)":step.color,fontSize:15,fontWeight:700,color:"#fff",cursor:page===STEPS.length-1?"default":"pointer",transition:"all 0.25s",boxShadow:page<STEPS.length-1?`0 4px 16px ${step.color}40`:"none"}}>{page===0?"はじめる →":page===STEPS.length-2?"おわりへ →":"つぎへ →"}</button>
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
